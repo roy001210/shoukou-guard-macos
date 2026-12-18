@@ -1,0 +1,13 @@
+{
+  "name": "shoukou-guard-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "首口值守 — 单标的、单次出价、成功即停的 Windows 桌面工具",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1",
+    "playwright-core": "^1.66.1"
+  }
+}

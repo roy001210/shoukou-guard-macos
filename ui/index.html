@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>首口值守</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="assets/app-icon.png" alt="">
+        <span class="brand-title">首口值守</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span id="taskSummary" class="task-summary">正在加载…</span>
+      </div>
+      <div class="topbar-right">
+        <span id="mockChip" class="env-note" hidden>模拟环境 · 不连接真实平台</span>
+        <span id="topGuest" class="guest-label">未登录</span>
+        <div id="topAccount" class="top-account" hidden>
+          <span id="signedAccount" class="account-name"></span>
+          <span id="signedMeta" class="account-status">已登录</span>
+          <button id="logoutBtn" class="text-button" type="button">退出登录</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="left-column" aria-label="委托设置">
+        <section id="signinCard" class="card signin-card">
+          <div class="signin-intro">
+            <strong>登录平台账号</strong>
+            <span>登录后核验本标的的报名资格与竞买号</span>
+          </div>
+          <input id="accountInput" type="text" autocomplete="username" spellcheck="false" placeholder="平台账号" aria-label="平台账号" maxlength="80">
+          <div class="password-wrap">
+            <input id="passwordInput" type="password" autocomplete="current-password" placeholder="登录密码" aria-label="登录密码" maxlength="128">
+            <button id="togglePassword" class="password-toggle" type="button" aria-label="显示或隐藏密码">显示</button>
+          </div>
+          <button id="loginBtn" class="btn btn-primary" type="button"><span id="loginBtnLabel">登录</span></button>
+        </section>
+
+        <section id="orderCard" class="card order-card">
+          <div class="section-head">
+            <h2>唯一标的</h2>
+            <span id="targetStateBadge" class="section-note">未选择</span>
+          </div>
+          <div class="target-input-row">
+            <div class="url-input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.1 1.1M13.4 10.6a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.1-1.1"/></svg>
+              <input id="targetInput" type="text" autocomplete="off" spellcheck="false" placeholder="粘贴拍品详情页链接，或输入标的 ID" aria-label="拍品详情页链接或标的 ID">
+            </div>
+            <button id="loadTargetBtn" class="btn btn-secondary" type="button"><span id="loadTargetLabel">载入标的</span></button>
+          </div>
+          <div id="targetContent" class="target-content"></div>
+
+          <hr class="section-divider">
+
+          <div class="section-head bid-section-head">
+            <h2>预设出价</h2>
+            <button id="fillMinBtn" class="link-button" type="button">填入最低有效首口</button>
+          </div>
+          <div class="amount-wrap">
+            <span class="currency">¥</span>
+            <input id="bidInput" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-label="预设出价金额" aria-describedby="bidHint">
+            <span class="unit">元</span>
+          </div>
+          <div class="bid-feedback">
+            <div id="bidHint" class="hint-line"><span id="bidHintText"></span></div>
+            <div id="costLine" class="cost-line" hidden></div>
+          </div>
+
+          <label class="confirm-line" for="confirmCheck">
+            <input id="confirmCheck" type="checkbox">
+            <span class="custom-check" aria-hidden="true"></span>
+            <span>我已核对：这是<strong>唯一标的、唯一一口</strong>。平台接受后不可撤回，且不保证最终成交。</span>
+          </label>
+
+          <div class="action-row">
+            <button id="startBtn" class="btn btn-primary" type="button">
+              <span id="startBtnLabel">启用值守 · 自动出价</span>
+            </button>
+          </div>
+          <p class="card-footnote">启用后无需人工确认，平台接受后立即停止。请保持电脑唤醒并联网。</p>
+        </section>
+      </section>
+
+      <aside id="watchPanel" class="side-column" aria-live="polite"></aside>
+    </main>
+
+    <footer class="page-footer">
+      <span>首口值守 v0.1.0</span>
+      <span>仅本机运行，不保存密码</span>
+      <button id="openLogsFooter" class="footer-link" type="button">打开运行记录</button>
+    </footer>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="assertive"></div>
+
+  <div id="modalRoot" class="modal-root" hidden>
+    <div class="modal-backdrop" data-modal-cancel></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" data-modal-cancel aria-label="关闭">×</button>
+      <h2 id="modalTitle" class="modal-title"></h2>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
