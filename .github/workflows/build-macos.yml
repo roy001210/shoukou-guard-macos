@@ -3,6 +3,8 @@ name: Build macOS (Apple Silicon)
 on:
   push:
     branches: ["main", "master"]
+    paths-ignore:
+      - ".github/workflows/**"
   workflow_dispatch:
 
 permissions:
@@ -35,6 +37,15 @@ jobs:
 
       - name: Build .app and .dmg
         run: npm run tauri build -- --target aarch64-apple-darwin
+
+      - name: Verify ad-hoc code signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP_PATH=$(find src-tauri/target/aarch64-apple-darwin/release/bundle/macos -maxdepth 1 -name '*.app' -print -quit)
+          test -n "$APP_PATH"
+          codesign --verify --deep --strict --verbose=2 "$APP_PATH"
+          codesign -dv --verbose=4 "$APP_PATH" 2>&1 | grep -E 'Identifier=|Signature=|TeamIdentifier=|flags='
 
       - name: Upload DMG
         uses: actions/upload-artifact@v4
