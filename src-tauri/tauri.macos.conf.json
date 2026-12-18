@@ -11,7 +11,8 @@
     "category": "Productivity",
     "copyright": "Copyright © 2026 Shoukou Guard",
     "macOS": {
-      "minimumSystemVersion": "11.0"
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": "-"
     }
   }
 }
